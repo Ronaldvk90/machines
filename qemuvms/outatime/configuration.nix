@@ -37,7 +37,7 @@
       
       linkConfig = {
         RequiredForOnline = "routable";
-        MACAddress = "10:66:6a:56:c5:4e";
+        #MACAddress = "10:66:6a:56:c5:4e";
       };
     };
   };
