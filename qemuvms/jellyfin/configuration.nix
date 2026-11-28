@@ -23,6 +23,7 @@
       ];
 
       networkConfig = {
+        IPv6AcceptRA = true;
         Gateway = [
           "10.10.10.1"
           "fd42:4242:4242:1::1"
@@ -36,7 +37,6 @@
       
       linkConfig = {
         RequiredForOnline = "routable";
-        MACAddress = "10:66:6a:56:c5:4e";
       };
     };
   };

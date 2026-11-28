@@ -29,13 +29,13 @@
 #     matchConfig.Name = "enp5s0";
 #     address = [ "10.10.10.xx/24" ];
 #     networkConfig = {
+#       IPv6AcceptRA = true;
 #       Gateway = "10.10.10.1";
 #       DNS = [ "10.10.10.1" ];
 #     };
       
 #     linkConfig = {
 #       RequiredForOnline = "routable";
-#       MACAddress = "xx:xx:xx:xx:xx:xx";
 #     };
 #   };
 # };
