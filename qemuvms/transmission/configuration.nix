@@ -4,6 +4,7 @@
   home-manager.users.ronald = import ../../home/ronald/server.nix;
 
   networking = {
+    hostName = "transmission";
     usePredictableInterfaceNames = false;
     enableIPv6 = true;
     firewall.enable = false;
