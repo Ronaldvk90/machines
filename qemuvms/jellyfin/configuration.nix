@@ -5,7 +5,7 @@
 
   networking = {
     hostName = "jellyfin";
-    #usePredictableInterfaceNames = false;
+    usePredictableInterfaceNames = false;
     enableIPv6 = true;
     firewall.enable = false;
     dhcpcd.enable = false;
@@ -15,11 +15,11 @@
 
   systemd.network = {
     enable = true;
-    networks."50-ens18" = {
-      matchConfig.Name = "ens18";
+    networks."50-eth0" = {
+      matchConfig.Name = "eth0";
       address = [
         "10.10.10.14/24"
-        "fd42:4242:4242:1::14"  
+        "fd42:4242:4242:1::14/64"  
       ];
 
       networkConfig = {
