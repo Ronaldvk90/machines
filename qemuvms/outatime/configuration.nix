@@ -23,6 +23,7 @@
       ];
 
       networkConfig = {
+        IPv6AcceptRA = true;
         Gateway = [
           "10.10.10.1"
           "fd42:4242:4242:1::1"

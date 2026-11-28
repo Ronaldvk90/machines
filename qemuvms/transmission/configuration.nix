@@ -18,10 +18,11 @@
       matchConfig.Name = "eth0";
       address = [
         "10.10.10.10/24"
-        "fd42:4242:4242:1::10/64"  
+        "fd42:4242:4242:1::10/64"
       ];
 
       networkConfig = {
+        IPv6AcceptRA = true;
         Gateway = [
           "10.10.10.1"
           "fd42:4242:4242:1::1"
