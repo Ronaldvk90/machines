@@ -4,6 +4,7 @@
   home-manager.users.ronald = import ../../home/ronald/server.nix;
 
   networking = {
+    usePredictableInterfaceNames = false;
     hostName = "outatime";
     enableIPv6 = true;
     firewall.enable = false;
@@ -14,11 +15,11 @@
 
   systemd.network = {
     enable = true;
-    networks."50-ens18" = {
-      matchConfig.Name = "ens18";
+    networks."50-eth0" = {
+      matchConfig.Name = "eth0";
       address = [
         "10.10.10.11/24"
-        "fd42:4242:4242:1::11"  
+        "fd42:4242:4242:1::11/64"  
       ];
 
       networkConfig = {
