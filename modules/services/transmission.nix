@@ -11,10 +11,10 @@
       incomplete-dir = "/mnt/ronald/Incomplete";
       rpc-host-whitelist-enable = true;
       rpc-host-whitelist = "localhost,transmission";
-      rpc-bind-address = "0.0.0.0";
+      rpc-bind-address = "0.0.0.0,::0";
 
       rpc-whitelist-enable = true;
-      rpc-whitelist = "127.0.0.1,10.10.10.*,10.10.20.*,10.10.30.*";
+      rpc-whitelist = "127.0.0.1,10.10.10.*,10.10.20.*,10.10.30.*,fd42:4242:4242:1:*";
     };
   };
 
