@@ -5,6 +5,7 @@
 
   networking = {
     hostName = "jellyfin";
+    usePredictableInterfaceNames = false;
     enableIPv6 = true;
     firewall.enable = false;
     dhcpcd.enable = false;
@@ -14,12 +15,6 @@
 
   systemd.network = {
     enable = true;
-    
-    links."10-eth0" = {
-      matchConfig.MACAddress = "10:66:6a:ca:20:04";
-      linkConfig.Name = "eth0";
-    };
-
     networks."50-eth0" = {
       matchConfig.Name = "eth0";
       address = [
@@ -41,6 +36,7 @@
       
       linkConfig = {
         RequiredForOnline = "routable";
+        MACAddress = "10:66:6a:56:c5:4e";
       };
     };
   };
