@@ -14,8 +14,14 @@
 
   systemd.network = {
     enable = true;
-    networks."50-enp5s0" = {
-      matchConfig.Name = "enp5s0";
+    
+    links."10-eth0" = {
+      matchConfig.MACAddress = "10:66:6a:ca:20:04";
+      linkConfig.Name = "eth0";
+    };
+
+    networks."50-eth0" = {
+      matchConfig.Name = "eth0";
       address = [
         "10.10.10.14/24"
         "fd42:4242:4242:1::14"  
@@ -35,7 +41,6 @@
       
       linkConfig = {
         RequiredForOnline = "routable";
-        MACAddress = "10:66:6a:ca:20:04";
       };
     };
   };
