@@ -34,8 +34,8 @@ services.samba = {
       "guest ok" = "no";
       "force user" = "ronald";
       "force group" = "users";
-      "create mask" = "0007";
-      "directory mask" = "0007";
+      "create mask" = "0770";
+      "directory mask" = "0770";
     };
   };
 };
