@@ -8,7 +8,7 @@ in
 {
   services.forgejo = {
     enable = true;
-  stateDir = "/mnt/forgejo";  
+    stateDir = "/mnt/forgejo";  
     database.type = "postgres";
 
     # Enable support for Git Large File Storage

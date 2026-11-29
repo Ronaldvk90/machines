@@ -10,7 +10,7 @@
   fileSystems."/mnt/forgejo" = {
     device = "//10.10.10.3/forgejo";
     fsType = "cifs";
-    options = [ "credentials=/run/agenix/ronaldNasCredentials" "x-systemd.automount" "auto" "uid=1000" "gid=100" "file_mode=0770" "dir_mode=0770" ];
+    options = [ "credentials=/run/agenix/ronaldNasCredentials" "x-systemd.automount" "auto" "uid=1000" "gid=100" "file_mode=0777" "dir_mode=0777" ];
   };
 
   networking = {
