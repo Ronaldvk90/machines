@@ -25,18 +25,6 @@ services.samba = {
       "read only" = "no";
       "veto files" = "/.*/";
     };
-
-    "forgejo" = {
-      "path" = "/storage/forgejo";
-      "valid users" = "ronald";
-      "browseable" = "yes";
-      "read only" = "no";
-      "guest ok" = "no";
-      "force user" = "ronald";
-      "force group" = "users";
-      "create mask" = "0770";
-      "directory mask" = "0770";
-    };
   };
 };
 
