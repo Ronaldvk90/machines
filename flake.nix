@@ -165,6 +165,25 @@ let
         agenix.nixosModules.default        
       ] ++ platformModules;
     };
+
+  forgejo = { platformModules }:
+    nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+
+      modules = [
+        ./modules/core/systemdboot.nix
+        ./modules/core/common.nix
+        ./modules/core/enable-flakes.nix
+        ./modules/core/sudo.nix
+        ./modules/core/timezone.nix
+        ./modules/core/unfree.nix
+        ./modules/services/ssh.nix
+        ./modules/services/zsh.nix
+        ./modules/users/ronald.nix
+        home-manager.nixosModules.home-manager
+        agenix.nixosModules.default        
+      ] ++ platformModules;
+    };
 in
 {
 #################################################################################
@@ -326,6 +345,23 @@ nixosConfigurations = {
         ./modules/services/incus-agent.nix
         ./incusvms/transmission/configuration.nix
         ./incusvms/transmission/incus.nix
+      ];
+    };
+
+    forgejo-qemu = transmission {
+      platformModules = [
+        ./modules/services/qemu-guest-agent.nix
+        ./qemuvms/forgejo/configuration.nix
+        ./qemuvms/forgejo/disk.nix
+        disko.nixosModules.disko
+      ];
+    };
+
+    forgejo-incus = transmission {
+      platformModules = [
+        ./modules/services/incus-agent.nix
+        ./incusvms/forgejo/configuration.nix
+        ./incusvms/forgejo/incus.nix
       ];
     };
 
