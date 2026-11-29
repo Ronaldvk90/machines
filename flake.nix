@@ -173,8 +173,8 @@ let
       specialArgs = {
         inherit agenix;
       };
-      
-      `modules = [
+
+      modules = [
         ./modules/core/systemdboot.nix
         ./modules/core/common.nix
         ./modules/core/enable-flakes.nix
@@ -567,7 +567,7 @@ nixosConfigurations = {
       specialArgs = {
         inherit agenix;
       };
-
+      
       modules = [
         ./modules/core/systemdboot.nix
         ./modules/core/common.nix
