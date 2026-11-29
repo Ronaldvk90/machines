@@ -348,7 +348,7 @@ nixosConfigurations = {
       ];
     };
 
-    forgejo-qemu = transmission {
+    forgejo-qemu = forgejo {
       platformModules = [
         ./modules/services/qemu-guest-agent.nix
         ./qemuvms/forgejo/configuration.nix
@@ -357,7 +357,7 @@ nixosConfigurations = {
       ];
     };
 
-    forgejo-incus = transmission {
+    forgejo-incus = forgejo {
       platformModules = [
         ./modules/services/incus-agent.nix
         ./incusvms/forgejo/configuration.nix
