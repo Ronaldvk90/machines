@@ -41,7 +41,6 @@ config = { lib, config, ... }:
   services.forgejo = {
     enable = true;
     stateDir = "/storage/forgejo/datadir";
-    dataDir = "/storage/forgejo/database";
     database.type = "postgres";
 
     # Enable support for Git Large File Storage
@@ -66,6 +65,7 @@ config = { lib, config, ... }:
       };
     };
   };
+  services.postgresql.dataDir = "/storage/forgejo/database";
 
   services.nginx = {
     virtualHosts.${srv.DOMAIN} = {
