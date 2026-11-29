@@ -18,6 +18,10 @@ config = { lib, config, ... }:
   
   {
 ############# Forgejo admin password #############
+  imports = [
+      inputs.agenix.nixosModules.default
+  ];
+  
   age.identityPaths = [
     "/var/lib/agenix/agenix.key"
   ];
