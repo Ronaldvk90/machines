@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, agenix, ... }:
   
   let
     agenixModule = inputs.agenix.nixosModules.default;

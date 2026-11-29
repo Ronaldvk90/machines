@@ -169,8 +169,12 @@ let
   forgejo = { platformModules }:
     nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-
-      modules = [
+      
+      specialArgs = {
+        inherit agenix;
+      };
+      
+      `modules = [
         ./modules/core/systemdboot.nix
         ./modules/core/common.nix
         ./modules/core/enable-flakes.nix
@@ -559,6 +563,10 @@ nixosConfigurations = {
   doc =
     nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
+      
+      specialArgs = {
+        inherit agenix;
+      };
 
       modules = [
         ./modules/core/systemdboot.nix
