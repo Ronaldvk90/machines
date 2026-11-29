@@ -98,6 +98,8 @@ config = { lib, config, ... }:
       #   --username ${user} \
       #   --password "$(tr -d '\n' < ${pwd.path})" || true
     '';
+    
+    system.stateVersion = "26.05";
   };
 };
 }
