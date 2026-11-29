@@ -48,12 +48,6 @@ in
     };
   };
 
-  age.secrets.forgejo-admin-password = {
-    file = ./forgejo-admin-password.age;
-    owner = "forgejo";
-    mode = "0400";
-  };
-
   systemd.services.forgejo.preStart =
     let
       adminCmd = "${lib.getExe cfg.package} admin user";
