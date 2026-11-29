@@ -1,6 +1,7 @@
 { lib, config, ... }:
 
 let
+  inherit (lib.lists) head;
   cfg = config.services.forgejo;
   srv = cfg.settings.server;
 in
