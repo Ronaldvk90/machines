@@ -12,7 +12,7 @@ containers.forgejo = {
     isReadOnly = true;
   };
 
-config = { lib, config, ... }:
+config = { lib, config, pkgs, ... }:
 
   let
     inherit (lib.lists) head;
