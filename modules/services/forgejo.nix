@@ -1,3 +1,6 @@
+{ config, pkgs, lib, ... }:
+
+{
 containers.forgejo = {
   autoStart = true;
   bindMounts."/var/lib/agenix/agenix.key" = {
@@ -89,3 +92,4 @@ config = { lib, config, ... }:
     '';
   };
 };
+}
