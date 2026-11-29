@@ -1,7 +1,7 @@
 { config, pkgs, lib, agenix, ... }:
   
   let
-    agenixModule = inputs.agenix.nixosModules.default;
+    agenixModule = agenix.nixosModules.default;
   in
 
 {
