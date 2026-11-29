@@ -65,7 +65,7 @@ config = { lib, config, ... }:
       };
     };
   };
-  services.postgresql.dataDir = "/storage/forgejo/database";
+  #services.postgresql.dataDir = "/storage/forgejo/database";
 
   services.nginx = {
     virtualHosts.${srv.DOMAIN} = {
