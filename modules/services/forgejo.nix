@@ -8,7 +8,7 @@ containers.forgejo = {
     isReadOnly = true;
   };
 
-config = { lib, config, ... }:
+config = { lib, config, inputs, ... }:
 
   let
     inherit (lib.lists) head;
@@ -21,7 +21,7 @@ config = { lib, config, ... }:
   imports = [
       inputs.agenix.nixosModules.default
   ];
-  
+
   age.identityPaths = [
     "/var/lib/agenix/agenix.key"
   ];
