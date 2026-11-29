@@ -1,4 +1,4 @@
-{ config, pkgs, lib, inputs, ... }:
+{ config, pkgs, lib, agenix, ... }:
   
   let
     agenixModule = inputs.agenix.nixosModules.default;
@@ -22,9 +22,10 @@ config = { lib, config, ... }:
   
   {
 ############# Forgejo admin password #############
-  imports = [
-      agenixModule
-  ];
+  # imports = [
+  #     agenixModule
+  # ];
+  imports = [ agenix.nixosModules.default ]; 
 
   age.identityPaths = [
     "/var/lib/agenix/agenix.key"
