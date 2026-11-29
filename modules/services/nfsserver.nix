@@ -6,6 +6,8 @@
     /home    10.10.10.0/24(insecure,rw,sync,no_subtree_check)
     /home    10.10.20.0/24(insecure,rw,sync,no_subtree_check)
     /home    10.10.30.0/24(insecure,rw,sync,no_subtree_check)
+
+    /storage/forgejo    10.10.10.0/24(insecure,rw,sync,no_subtree_check)
   '';
 
   networking.firewall = {
