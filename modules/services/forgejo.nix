@@ -1,11 +1,32 @@
-{ lib, config, ... }:
+containers.forgejo = {
+  autoStart = true;
+  bindMounts."/var/lib/agenix/agenix.key" = {
+    hostPath = "/var/lib/agenix/agenix.key";
+    isReadOnly = true;
+  };
 
-let
-  inherit (lib.lists) head;
-  cfg = config.services.forgejo;
-  srv = cfg.settings.server;
-in
-{
+config = { lib, config, ... }:
+
+  let
+    inherit (lib.lists) head;
+    cfg = config.services.forgejo;
+    srv = cfg.settings.server;
+  in
+  
+  {
+############# Forgejo admin password #############
+  age.identityPaths = [
+    "/var/lib/agenix/agenix.key"
+  ];
+
+  age.secrets."forgejo-admin-password" = {
+    file = ../../secrets/forgejo_admin_password.age;
+    owner = "forgejo";
+    group = "forgejo";
+    mode = "0400";
+  };
+##################################################
+
   services.forgejo = {
     enable = true;
 
@@ -66,4 +87,5 @@ in
       #   --username ${user} \
       #   --password "$(tr -d '\n' < ${pwd.path})" || true
     '';
-}
+  };
+};
