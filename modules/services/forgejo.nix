@@ -40,7 +40,7 @@ config = { lib, config, ... }:
 
   services.forgejo = {
     enable = true;
-
+    stateDir = "/storage/forgejo/datadir";
     database.type = "postgres";
 
     # Enable support for Git Large File Storage
@@ -64,6 +64,11 @@ config = { lib, config, ... }:
         DEFAULT_ACTIONS_URL = "github";
       };
     };
+  };
+
+  services.postgresql = {
+    enable = true;
+    dataDir = "/storage/forgejo/database";
   };
 
   services.nginx = {
@@ -92,11 +97,6 @@ config = { lib, config, ... }:
         --email "root@localhost" \
         --username ${user} \
         --password "$(tr -d '\n' < ${pwd.path})" || true
-
-      # Uncomment this line to change the password of an existing admin user.
-      # ${adminCmd} change-password \
-      #   --username ${user} \
-      #   --password "$(tr -d '\n' < ${pwd.path})" || true
     '';
     
     system.stateVersion = "26.05";
