@@ -1,46 +1,14 @@
-{ config, pkgs, lib, agenix, ... }:
-  
-  let
-    agenixModule = agenix.nixosModules.default;
-  in
+{ lib, config, ... }:
 
+let
+  inherit (lib.lists) head;
+  cfg = config.services.forgejo;
+  srv = cfg.settings.server;
+in
 {
-containers.forgejo = {
-  autoStart = true;
-  bindMounts."/var/lib/agenix/agenix.key" = {
-    hostPath = "/var/lib/agenix/agenix.key";
-    isReadOnly = true;
-  };
-
-config = { lib, config, ... }:
-
-  let
-    inherit (lib.lists) head;
-    cfg = config.services.forgejo;
-    srv = cfg.settings.server;
-  in
-  
-  {
-############# Forgejo admin password #############
-  imports = [
-      agenixModule
-  ];
-
-  age.identityPaths = [
-    "/var/lib/agenix/agenix.key"
-  ];
-
-  age.secrets."forgejo-admin-password" = {
-    file = ../../secrets/forgejo_admin_password.age;
-    owner = "forgejo";
-    group = "forgejo";
-    mode = "0400";
-  };
-##################################################
-
   services.forgejo = {
     enable = true;
-    stateDir = "/storage/forgejo/datadir";
+  stateDir = "/mnt/forgejo";  
     database.type = "postgres";
 
     # Enable support for Git Large File Storage
@@ -65,7 +33,6 @@ config = { lib, config, ... }:
       };
     };
   };
-  #services.postgresql.dataDir = "/storage/forgejo/database";
 
   services.nginx = {
     virtualHosts.${srv.DOMAIN} = {
@@ -94,8 +61,4 @@ config = { lib, config, ... }:
         --username ${user} \
         --password "$(tr -d '\n' < ${pwd.path})" || true
     '';
-    
-    system.stateVersion = "26.05";
-  };
-};
 }

@@ -4,13 +4,13 @@
   home-manager.users.ronald = import ../../home/ronald/server.nix;
   
   environment.systemPackages = with pkgs; [
-    nfs-utils
+    cifs-utils
   ];
 
-  fileSystems."/mnt/ronald" = {
-    device = "10.10.10.3:/home/ronald";
-    fsType = "nfs4";
-    options = [ "x-systemd.automount" ];
+  fileSystems."/mnt/forgejo" = {
+    device = "//10.10.10.3/forgejo";
+    fsType = "cifs";
+    options = [ "credentials=/run/agenix/ronaldNasCredentials" "x-systemd.automount" "auto" "uid=1000" "gid=2000" "file_mode=0770" "dir_mode=0770" ];
   };
 
   networking = {
@@ -69,6 +69,12 @@
     owner = "forgejo";
     group = "forgejo";
     mode = "0400";
+  };
+##################################################
+
+############# Forgejo nas credentials ############  
+  age.secrets.ronaldNasCredentials = {
+    file = ../../secrets/ronald.nas.credentials.age;
   };
 ##################################################
 
