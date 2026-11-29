@@ -3,7 +3,7 @@
   let
     agenixModule = inputs.agenix.nixosModules.default;
   in
-  
+
 {
 containers.forgejo = {
   autoStart = true;
@@ -23,7 +23,7 @@ config = { lib, config, ... }:
   {
 ############# Forgejo admin password #############
   imports = [
-      inputs.agenix.nixosModules.default
+      agenixModule
   ];
 
   age.identityPaths = [
