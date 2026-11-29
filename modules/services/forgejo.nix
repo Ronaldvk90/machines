@@ -1,5 +1,9 @@
-{ config, pkgs, lib, ... }:
-
+{ config, pkgs, lib, inputs, ... }:
+  
+  let
+    agenixModule = inputs.agenix.nixosModules.default;
+  in
+  
 {
 containers.forgejo = {
   autoStart = true;
@@ -8,7 +12,7 @@ containers.forgejo = {
     isReadOnly = true;
   };
 
-config = { lib, config, inputs, ... }:
+config = { lib, config, ... }:
 
   let
     inherit (lib.lists) head;
