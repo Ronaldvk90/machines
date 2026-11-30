@@ -187,6 +187,10 @@ let
         ./modules/services/ssh.nix
         ./modules/services/zsh.nix
         ./modules/users/ronald.nix
+        ./vms/forgejo/agenix-deploy.nix
+        ./vms/forgejo/homemanager.nix
+        ./vms/forgejo/iscsi.nix
+        ./vms/forgejo/network.nix
         home-manager.nixosModules.home-manager
         agenix.nixosModules.default        
       ] ++ platformModules;
@@ -358,11 +362,7 @@ nixosConfigurations = {
     forgejo-qemu = forgejo {
       platformModules = [
         ./modules/services/qemu-guest-agent.nix
-        ./qemuvms/forgejo/agenix-deploy.nix
-        ./qemuvms/forgejo/disk.nix
-        ./qemuvms/forgejo/homemanager.nix
-        ./qemuvms/forgejo/iscsi.nix
-        ./qemuvms/forgejo/network.nix
+        ./vms/forgejo/disk.nix
         disko.nixosModules.disko
       ];
     };
@@ -370,7 +370,7 @@ nixosConfigurations = {
     forgejo-incus = forgejo {
       platformModules = [
         ./modules/services/incus-agent.nix
-        ./incusvms/forgejo/incus.nix
+        ./modules/core/incus.nix
       ];
     };
 
