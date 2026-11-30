@@ -2,10 +2,10 @@
   description = "NixOS config flaked";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
   home-manager = {
-    url = "github:nix-community/home-manager/release-26.05";
+    url = "github:nix-community/home-manager/release-26.11";
     inputs.nixpkgs.follows = "nixpkgs";
   };
 
@@ -600,6 +600,7 @@ nixosConfigurations = {
       
       modules = [
         ./modules/core/systemdboot.nix
+        #./modules/core/systemstate.nix
         ./modules/core/common.nix
         ./modules/core/enable-flakes.nix
         ./modules/core/sudo.nix
@@ -616,6 +617,7 @@ nixosConfigurations = {
         ./modules/users/debbie.nix
         ./hosts/doc/configuration.nix
         ./hosts/doc/disk.nix
+        ./hosts/doc/tempstateversion.nix
         home-manager.nixosModules.home-manager
         disko.nixosModules.disko
         agenix.nixosModules.default

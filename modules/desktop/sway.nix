@@ -35,7 +35,6 @@
     mako
     gparted
     gsmartcontrol
-    xsane
     nemo
   ];
 }
