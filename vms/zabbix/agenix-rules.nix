@@ -12,5 +12,13 @@ in
   "ssh_host_rsa_key.age".publicKeys = [           
     admin
   ];
+
+  "zabbix_bttf_lan_key.age".publicKeys = [
+    admin
+  ];
+
+  "zabbix_bttf_lan_crt.age".publicKeys = [
+    admin
+  ];
 ##################################################
 }
