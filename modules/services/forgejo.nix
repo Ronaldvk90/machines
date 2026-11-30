@@ -1,63 +1,52 @@
-{ lib, config, ... }:
+{ config, pkgs, lib, ... }:
 
-let
-  inherit (lib.lists) head;
-  cfg = config.services.forgejo;
-  srv = cfg.settings.server;
-in
 {
-  services.forgejo = {
-    enable = true;
-    database.type = "postgres";
+systemd.services.forgejo = {
+  description = "Podman container-forgejo.service";
 
-    # Enable support for Git Large File Storage
-    lfs.enable = true;
+  wantedBy = [ "default.target" ];
 
-    settings = {
-      server = {
-        DOMAIN = "forgejo.bttf.lan";
-        # Remove the port from URLs in the web UI.
-        ROOT_URL = "https://${srv.DOMAIN}/";
-        HTTP_PORT = 3000;
-        SSH_PORT = head config.services.openssh.ports;
-      };
+  wants = [ "network-online.target" ];
+  after = [ "network-online.target" ];
 
-      # Disable registration after creating the admin user.
-      service.DISABLE_REGISTRATION = true;
+  unitConfig.RequiresMountsFor = [ "/home/ronald/forgejo" ];
 
-      # Add support for Actions, based on act.
-      actions = {
-        ENABLED = true;
-        DEFAULT_ACTIONS_URL = "github";
-      };
-    };
-  };
+  serviceConfig = {
+    Environment = "PODMAN_SYSTEMD_UNIT=%n";
 
-  services.nginx = {
-    virtualHosts.${srv.DOMAIN} = {
-      forceSSL = true;
-      enableACME = true;
+    Restart = "on-failure";
+    TimeoutStopSec = 70;
 
-      extraConfig = ''
-        client_max_body_size 512M;
-      '';
-
-      locations."/".proxyPass =
-        "http://localhost:${toString srv.HTTP_PORT}";
-    };
-  };
-
-  systemd.services.forgejo.preStart =
-    let
-      adminCmd = "${lib.getExe cfg.package} admin user";
-      pwd = config.age.secrets.forgejo-admin-password;
-      user = "ronald";
-    in
-    ''
-      ${adminCmd} create \
-        --admin \
-        --email "root@localhost" \
-        --username ${user} \
-        --password "$(tr -d '\n' < ${pwd.path})" || true
+    ExecStart = ''
+      ${pkgs.podman}/bin/podman run \
+        --cidfile=%t/%n.ctr-id \
+        --cgroups=no-conmon \
+        --rm \
+        --sdnotify=conmon \
+        -d \
+        --replace \
+        --name forgejo \
+        -p 3000:3000 \
+        -p 2222:22 \
+        -v /var/lib/forgejo:/home/ronald/forgejo \
+        codeberg.org/forgejo/forgejo:17
     '';
+
+    ExecStop = ''
+      ${pkgs.podman}/bin/podman stop \
+        --ignore -t 10 \
+        --cidfile=%t/%n.ctr-id
+    '';
+
+    ExecStopPost = ''
+      ${pkgs.podman}/bin/podman rm \
+        -f \
+        --ignore -t 10 \
+        --cidfile=%t/%n.ctr-id
+    '';
+
+    Type = "notify";
+    NotifyAccess = "all";
+  };
+};
 }
