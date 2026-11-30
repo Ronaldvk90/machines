@@ -12,6 +12,13 @@
           plugin = "block";
           write_back = true;
         }
+
+        {
+          dev = "/dev/zvol/storage/forgejo";
+          name = "forgejo";
+          plugin = "block";
+          write_back = true;
+        }
       ];
 
       targets = [
@@ -40,11 +47,12 @@
                   port = 3260;
                 }
               ];
-              
+
               node_acls = [
                 {
                   authentication = -1;
                   node_wwn = "iqn.2026-11.lan.bttf:jellyfindatabase";
+
                   mapped_luns = [
                     {
                       index = 0;
@@ -56,6 +64,57 @@
               ];
             }
           ];
+
+          parameters = [
+            {
+              AuthMethod = "CHAP,None";
+            }
+          ];
+        }
+
+        {
+          fabric = "iscsi";
+          wwn = "iqn.2026-11.lan.bttf:forgejo";
+
+          tpgs = [
+            {
+              attributes = {
+                authentication = 0;
+              };
+
+              luns = [
+                {
+                  index = 0;
+                  storage_object = "/backstores/block/forgejo";
+                }
+              ];
+
+              portals = [
+                {
+                  ip_address = "[::0]";
+                  iser = false;
+                  offload = false;
+                  port = 3260;
+                }
+              ];
+
+              node_acls = [
+                {
+                  authentication = -1;
+                  node_wwn = "iqn.2026-11.lan.bttf:forgejo";
+
+                  mapped_luns = [
+                    {
+                      index = 0;
+                      tpg_lun = 0;
+                      write_protect = false;
+                    }
+                  ];
+                }
+              ];
+            }
+          ];
+
           parameters = [
             {
               AuthMethod = "CHAP,None";
@@ -66,7 +125,5 @@
     };
   };
 
-  networking.firewall = {
-    allowedTCPPorts = [ 3260 ];
-  };
+  networking.firewall.allowedTCPPorts = [ 3260 ];
 }
