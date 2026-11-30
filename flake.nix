@@ -434,6 +434,8 @@ nixosConfigurations = {
         ./modules/core/i2c.nix
         ./modules/core/sudo.nix
         ./modules/core/systemdboot.nix
+        #./modules/core/systemstate.nix
+        ./hosts/marty/tempstateversion.nix
         ./modules/core/timezone.nix
         ./modules/core/unfree.nix
         ./modules/desktop/fonts.nix
@@ -514,6 +516,8 @@ nixosConfigurations = {
         ./modules/core/enable-flakes.nix
         ./modules/core/sudo.nix
         ./modules/core/systemdboot.nix
+        #./modules/core/systemstate.nix
+        ./hosts/werkplaats/temstateversion.nix
         ./modules/core/timezone.nix
         ./modules/core/unfree.nix
         ./modules/desktop/fonts.nix
@@ -543,6 +547,8 @@ nixosConfigurations = {
 
       modules = [
         ./modules/core/systemdboot.nix
+        #./modules/core/systemstate.nix
+        ./hosts/debbie/tempstateversion.nix
         ./modules/core/common.nix
         ./modules/core/enable-flakes.nix
         ./modules/core/timezone.nix
@@ -571,6 +577,8 @@ nixosConfigurations = {
       modules = [
         ./modules/core/binfmt.nix
         ./modules/core/systemdboot.nix
+        #./modules/core/systemstate.nix
+        ./hosts/strickland/tempstateversion.nix
         ./modules/core/common.nix
         ./modules/core/enable-flakes.nix
         ./modules/core/sudo.nix
@@ -601,6 +609,7 @@ nixosConfigurations = {
       modules = [
         ./modules/core/systemdboot.nix
         #./modules/core/systemstate.nix
+        ./hosts/doc/tempstateversion.nix
         ./modules/core/common.nix
         ./modules/core/enable-flakes.nix
         ./modules/core/sudo.nix
@@ -617,7 +626,6 @@ nixosConfigurations = {
         ./modules/users/debbie.nix
         ./hosts/doc/configuration.nix
         ./hosts/doc/disk.nix
-        ./hosts/doc/tempstateversion.nix
         home-manager.nixosModules.home-manager
         disko.nixosModules.disko
         agenix.nixosModules.default
