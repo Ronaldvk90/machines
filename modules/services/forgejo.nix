@@ -1,6 +1,10 @@
 { config, pkgs, lib, ... }:
 
 {
+virtualisation.podman = {
+    enable = true;
+  };
+
 systemd.services.forgejo = {
   description = "Podman container-forgejo.service";
 

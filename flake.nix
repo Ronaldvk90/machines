@@ -41,6 +41,7 @@ let
 
       modules = [
         ./modules/core/systemdboot.nix
+        ./modules/core/systemstate.nix
         ./modules/core/common.nix
         ./modules/core/enable-flakes.nix
         ./modules/core/sudo.nix
@@ -55,6 +56,9 @@ let
         ./modules/services/zsh.nix
         ./modules/services/zabbixclient.nix
         ./modules/users/ronald.nix
+        ./vms/flserver/agenix-deploy.nix
+        ./vms/flserver/homemanager.nix
+        ./vms/flserver/network.nix
         home-manager.nixosModules.home-manager
         agenix.nixosModules.default
       ] ++ platformModules;
@@ -66,6 +70,7 @@ let
 
       modules = [
         ./modules/core/systemdboot.nix
+        ./modules/core/systemstate.nix
         ./modules/core/common.nix
         ./modules/core/enable-flakes.nix
         ./modules/core/sudo.nix
@@ -74,6 +79,9 @@ let
         ./modules/services/ssh.nix
         ./modules/services/zsh.nix
         ./modules/users/ronald.nix
+        ./vms/test/agenix-deploy.nix
+        ./vms/test/homemanager.nix
+        ./vms/test/network.nix
         home-manager.nixosModules.home-manager
         agenix.nixosModules.default
       ] ++ platformModules;
@@ -85,6 +93,7 @@ let
 
       modules = [
         ./modules/core/systemdboot.nix
+        ./modules/core/systemstate.nix
         ./modules/core/common.nix
         ./modules/core/enable-flakes.nix
         ./modules/core/sudo.nix
@@ -96,6 +105,10 @@ let
         ./modules/services/zsh.nix
         ./modules/services/zabbixclient.nix
         ./modules/users/ronald.nix
+        ./vms/jellyfin/agenix-deploy.nix
+        ./vms/jellyfin/homemanager.nix
+        ./vms/jellyfin/iscsi.nix
+        ./vms/jellyfin/network.nix
         home-manager.nixosModules.home-manager
         agenix.nixosModules.default
       ] ++ platformModules;
@@ -107,6 +120,7 @@ let
 
       modules = [
         ./modules/core/systemdboot.nix
+        ./modules/core/systemstate.nix
         ./modules/core/common.nix
         ./modules/core/enable-flakes.nix
         ./modules/core/sudo.nix
@@ -117,6 +131,9 @@ let
         ./modules/services/zsh.nix
         ./modules/services/zabbixclient.nix
         ./modules/users/ronald.nix
+        ./vms/nextcloud/agenix-deploy.nix
+        ./vms/nectcloud/homemanager.nix
+        ./vms/nextcloud/network.nix
         home-manager.nixosModules.home-manager
         agenix.nixosModules.default
       ] ++ platformModules;
@@ -176,10 +193,6 @@ let
   forgejo = { platformModules }:
     nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      
-      specialArgs = {
-        inherit agenix;
-      };
 
       modules = [
         ./modules/core/systemdboot.nix
@@ -190,7 +203,6 @@ let
         ./modules/core/timezone.nix
         ./modules/core/unfree.nix
         ./modules/services/forgejo.nix
-        ./modules/services/podman.nix
         ./modules/services/ssh.nix
         ./modules/services/zsh.nix
         ./modules/users/ronald.nix
@@ -201,6 +213,30 @@ let
         home-manager.nixosModules.home-manager
         agenix.nixosModules.default        
       ] ++ platformModules;
+    };
+
+  zabbix = { platformModules }:
+    nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+
+      modules = [
+        ./modules/core/systemdboot.nix
+        ./modules/core/systemstate.nix
+        ./modules/core/common.nix
+        ./modules/core/enable-flakes.nix
+        ./modules/core/sudo.nix
+        ./modules/core/timezone.nix
+        ./modules/core/unfree.nix
+        ./modules/services/ssh.nix
+        ./modules/services/zabbixserver.nix
+        ./modules/services/zsh.nix
+        ./modules/users/ronald.nix
+        ./vms/zabbix/agenix-deploy.nix
+        ./vms/zabbix/homemanager.nix
+        ./vms/zabbix/network.nix
+        home-manager.nixosModules.home-manager
+        agenix.nixosModules.default        
+        ] ++ platformModules;
     };
 in
 {
@@ -267,7 +303,6 @@ nixosConfigurations = {
     flserver-qemu = flserver {
       platformModules = [
         ./modules/services/qemu-guest-agent.nix
-        ./qemuvms/flserver/configuration.nix
         ./qemuvms/flserver/disk.nix
         disko.nixosModules.disko
       ];
@@ -276,15 +311,13 @@ nixosConfigurations = {
     flserver-incus = flserver {
       platformModules = [
         ./modules/services/incus-agent.nix
-        ./incusvms/flserver/configuration.nix
-        ./incusvms/flserver/incus.nix
+        ./modules/core/incus.nix
       ];
     };
 
     test-qemu = test {
       platformModules = [
         ./modules/services/qemu-guest-agent.nix
-        ./qemuvms/test/configuration.nix
         ./qemuvms/test/disk.nix
         disko.nixosModules.disko
       ];
@@ -293,15 +326,13 @@ nixosConfigurations = {
     test-incus = test {
       platformModules = [
         ./modules/services/incus-agent.nix
-        ./incusvms/test/configuration.nix
-        ./incusvms/test/incus.nix
+        ./modules/core/incus.nix
       ];
     };
 
     jellyfin-qemu = jellyfin {
       platformModules = [
         ./modules/services/qemu-guest-agent.nix
-        ./qemuvms/jellyfin/configuration.nix
         ./qemuvms/jellyfin/disk.nix
         disko.nixosModules.disko
       ];
@@ -310,15 +341,13 @@ nixosConfigurations = {
     jellyfin-incus = jellyfin {
       platformModules = [
         ./modules/services/incus-agent.nix
-        ./incusvms/jellyfin/configuration.nix
-        ./incusvms/jellyfin/incus.nix
+        ./modules/core/incus.nix
       ];
     };
 
     nextcloud-qemu = nextcloud {
       platformModules = [
         ./modules/services/qemu-guest-agent.nix
-        ./qemuvms/nextcloud/configuration.nix
         ./qemuvms/nextcloud/disk.nix
         disko.nixosModules.disko
       ];
@@ -327,8 +356,7 @@ nixosConfigurations = {
     nextcloud-incus = nextcloud {
       platformModules = [
         ./modules/services/incus-agent.nix
-        ./incusvms/nextcloud/configuration.nix
-        ./incusvms/nextcloud/incus.nix
+        ./modules/core/incus.nix
       ];
     };
 
@@ -377,26 +405,20 @@ nixosConfigurations = {
       ];
     };
 
-     zabbix =
-      nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
+    zabbix-qemu = zabbix {
+      platformModules = [
+        ./modules/services/qemu-guest-agent.nix
+        ./vms/zabbix/disk.nix
+        disko.nixosModules.disko
+      ];
+    };
 
-      modules = [
-        ./modules/core/common.nix
-        ./modules/core/enable-flakes.nix
-        ./modules/core/sudo.nix
-        ./modules/core/timezone.nix
-        ./modules/core/unfree.nix
+    zabbix-incus = zabbix {
+      platformModules = [
         ./modules/services/incus-agent.nix
-        ./modules/services/ssh.nix
-        ./modules/services/zabbixserver.nix
-        ./modules/services/zsh.nix
-        ./modules/users/ronald.nix
-        ./incusct/zabbix/configuration.nix
-        home-manager.nixosModules.home-manager
-        agenix.nixosModules.default        
-        ];
-      };
+        ./modules/core/incus.nix
+      ];
+    };
 #################################################################################
 
 ############### Bare metal machines #############################################
@@ -416,7 +438,6 @@ nixosConfigurations = {
         ./modules/core/unfree.nix
         ./modules/desktop/fonts.nix
         ./modules/desktop/gnome-keyring.nix
-        #./modules/desktop/hyprland.nix
         ./modules/desktop/sway.nix
         ./modules/display-manager/greetd.nix
         ./modules/hardware/bluetooth.nix
