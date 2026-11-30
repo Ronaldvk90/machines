@@ -27,7 +27,7 @@ systemd.services.forgejo = {
         --replace \
         --name forgejo \
         -e USER_UID=1000\
-        -e USER_GID=1000 \
+        -e USER_GID=100 \
         -p 3000:3000 \
         -p 2222:22 \
         -v /home/ronald/forgejo:/data \
