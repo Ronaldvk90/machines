@@ -303,7 +303,7 @@ nixosConfigurations = {
     flserver-qemu = flserver {
       platformModules = [
         ./modules/services/qemu-guest-agent.nix
-        ./qemuvms/flserver/disk.nix
+        ./vms/flserver/disk.nix
         disko.nixosModules.disko
       ];
     };
@@ -318,7 +318,7 @@ nixosConfigurations = {
     test-qemu = test {
       platformModules = [
         ./modules/services/qemu-guest-agent.nix
-        ./qemuvms/test/disk.nix
+        ./vms/test/disk.nix
         disko.nixosModules.disko
       ];
     };
@@ -333,7 +333,7 @@ nixosConfigurations = {
     jellyfin-qemu = jellyfin {
       platformModules = [
         ./modules/services/qemu-guest-agent.nix
-        ./qemuvms/jellyfin/disk.nix
+        ./vms/jellyfin/disk.nix
         disko.nixosModules.disko
       ];
     };
@@ -348,7 +348,7 @@ nixosConfigurations = {
     nextcloud-qemu = nextcloud {
       platformModules = [
         ./modules/services/qemu-guest-agent.nix
-        ./qemuvms/nextcloud/disk.nix
+        ./vms/nextcloud/disk.nix
         disko.nixosModules.disko
       ];
     };
