@@ -26,9 +26,12 @@ systemd.services.forgejo = {
         -d \
         --replace \
         --name forgejo \
+        -e USER_UID=1000\
+        -e USER_GID=1000 \
         -p 3000:3000 \
         -p 2222:22 \
-        -v /var/lib/forgejo:/home/ronald/forgejo \
+        -v /home/ronald/forgejo:/data \
+        -v /etc/localtime:/etc/localtime:ro \
         codeberg.org/forgejo/forgejo:17
     '';
 
