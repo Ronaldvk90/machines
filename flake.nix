@@ -128,6 +128,7 @@ let
 
       modules = [
         ./modules/core/systemdboot.nix
+        ./modules/core/systemstate.nix
         ./modules/core/common.nix
         ./modules/core/enable-flakes.nix
         ./modules/core/sudo.nix
@@ -138,8 +139,11 @@ let
         ./modules/services/zsh.nix
         ./modules/services/zabbixclient.nix
         ./modules/users/ronald.nix
+        ./vms/outatime/agenix-deploy.nix
+        ./vms/outatime/homemanager.nix
+        ./vms/outatime/network.nix
         home-manager.nixosModules.home-manager
-        agenix.nixosModules.default        
+        agenix.nixosModules.default
       ] ++ platformModules;
     };
 
@@ -149,18 +153,21 @@ let
 
       modules = [
         ./modules/core/systemdboot.nix
+        ./modules/core/systemstate.nix
         ./modules/core/common.nix
         ./modules/core/enable-flakes.nix
         ./modules/core/sudo.nix
         ./modules/core/timezone.nix
         ./modules/core/unfree.nix
-        #./modules/services/nfsclient.nix
         ./modules/services/ssh.nix
         ./modules/services/transmission.nix
         ./modules/services/zsh.nix
         ./modules/services/zabbixclient.nix
         ./modules/services/sambaclient.nix
         ./modules/users/ronald.nix
+        ./vms/transmission/agenix-deploy.nix
+        ./vms/transmission/homemanager.nix
+        ./vms/transmission/network.nix
         home-manager.nixosModules.home-manager
         agenix.nixosModules.default        
       ] ++ platformModules;
@@ -328,8 +335,7 @@ nixosConfigurations = {
     outatime-qemu = outatime {
       platformModules = [
         ./modules/services/qemu-guest-agent.nix
-        ./qemuvms/outatime/configuration.nix
-        ./qemuvms/outatime/disk.nix
+        ./vms/outatime/disk.nix
         disko.nixosModules.disko
       ];
     };
@@ -337,16 +343,14 @@ nixosConfigurations = {
     outatime-incus = outatime {
       platformModules = [
         ./modules/services/incus-agent.nix
-        ./incusvms/outatime/configuration.nix
-        ./incusvms/outatime/incus.nix
+        ./modules/core/incus.nix
       ];
     };
 
     transmission-qemu = transmission {
       platformModules = [
         ./modules/services/qemu-guest-agent.nix
-        ./qemuvms/transmission/configuration.nix
-        ./qemuvms/transmission/disk.nix
+        ./vms/transmission/disk.nix
         disko.nixosModules.disko
       ];
     };
@@ -354,8 +358,7 @@ nixosConfigurations = {
     transmission-incus = transmission {
       platformModules = [
         ./modules/services/incus-agent.nix
-        ./incusvms/transmission/configuration.nix
-        ./incusvms/transmission/incus.nix
+        ./modules/core/incus.nix
       ];
     };
 
