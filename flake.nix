@@ -176,6 +176,7 @@ let
 
       modules = [
         ./modules/core/systemdboot.nix
+        ./modules/core/systemstate.nix
         ./modules/core/common.nix
         ./modules/core/enable-flakes.nix
         ./modules/core/sudo.nix
@@ -357,8 +358,11 @@ nixosConfigurations = {
     forgejo-qemu = forgejo {
       platformModules = [
         ./modules/services/qemu-guest-agent.nix
-        ./qemuvms/forgejo/configuration.nix
+        ./qemuvms/forgejo/agenix-deploy.nix
         ./qemuvms/forgejo/disk.nix
+        ./qemuvms/forgejo/homemanager.nix
+        ./qemuvms/forgejo/iscsi.nix
+        ./qemuvms/forgejo/network.nix
         disko.nixosModules.disko
       ];
     };
@@ -366,7 +370,6 @@ nixosConfigurations = {
     forgejo-incus = forgejo {
       platformModules = [
         ./modules/services/incus-agent.nix
-        ./incusvms/forgejo/configuration.nix
         ./incusvms/forgejo/incus.nix
       ];
     };
