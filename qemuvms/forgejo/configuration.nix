@@ -24,11 +24,11 @@
     wantedBy = [ "multi-user.target" ];
   };
 
-  #fileSystems."/mnt/jellyfin" = {
-  #  device = "/dev/disk/by-uuid/2ba9661a-2576-4c96-aaab-569471e66135";
-  #  fsType = "ext4";
-  #  options = [ "_netdev" "nofail" ];
-  #};
+  fileSystems."/home/ronald/forgejo" = {
+    device = "/dev/disk/by-uuid/58f51279-545a-4d17-8a3a-bdc5f267fe81";
+    fsType = "ext4";
+    options = [ "_netdev" "nofail" ];
+  };
 ##################################################
 
   home-manager.users.ronald = import ../../home/ronald/server.nix;
