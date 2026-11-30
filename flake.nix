@@ -472,6 +472,8 @@ nixosConfigurations = {
         ./modules/core/i2c.nix
         ./modules/core/sudo.nix
         ./modules/core/systemdboot.nix
+        #./modules/core/systemstate.nix
+        ./hosts/biff/tempstateversion.nix
         ./modules/core/timezone.nix
         ./modules/core/unfree.nix
         ./modules/desktop/fonts.nix
