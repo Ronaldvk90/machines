@@ -9,7 +9,7 @@
     discoverPortal = "10.10.10.3";
   };
  
-  systemd.services.iscsi-login-forgejo = {
+  systemd.services.iscsi-login-gitea = {
     description = "Login to iSCSI target gitea";
     after = [ "network.target" "iscsid.service" ];
     wants = [ "iscsid.service" ];
@@ -23,9 +23,9 @@
     wantedBy = [ "multi-user.target" ];
   };
 
-  fileSystems."/storage/gitea" = {
-    device = "/dev/disk/by-uuid/58f51279-545a-4d17-8a3a-bdc5f267fe81";
-    fsType = "ext4";
-    options = [ "_netdev" "nofail" ];
-  };
+  # fileSystems."/storage/gitea" = {
+  #   device = "/dev/disk/by-uuid/58f51279-545a-4d17-8a3a-bdc5f267fe81";
+  #   fsType = "ext4";
+  #   options = [ "_netdev" "nofail" ];
+  # };
 }
