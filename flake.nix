@@ -42,7 +42,7 @@ let
       modules = [
         ./modules/core/systemdboot.nix
         #./modules/core/systemstate.nix
-        ./vms/flserver/tempstateversion.nix
+        ./modules/core/oldsystemstate.nix
         ./modules/core/common.nix
         ./modules/core/enable-flakes.nix
         ./modules/core/sudo.nix
@@ -72,7 +72,7 @@ let
       modules = [
         ./modules/core/systemdboot.nix
         #./modules/core/systemstate.nix
-        ./vms/test/tempstateversion.nix        
+        ./modules/core/oldsystemstate.nix    
         ./modules/core/common.nix
         ./modules/core/enable-flakes.nix
         ./modules/core/sudo.nix
@@ -96,7 +96,7 @@ let
       modules = [
         ./modules/core/systemdboot.nix
         #./modules/core/systemstate.nix
-        ./vms/jellyfin/tempstateversion.nix        
+        ./modules/core/oldsystemstate.nix        
         ./modules/core/common.nix
         ./modules/core/enable-flakes.nix
         ./modules/core/sudo.nix
@@ -124,7 +124,7 @@ let
       modules = [
         ./modules/core/systemdboot.nix
         #./modules/core/systemstate.nix
-        ./vms/nextcloud/tempstateversion.nix        
+        ./modules/core/oldsystemstate.nix      
         ./modules/core/common.nix
         ./modules/core/enable-flakes.nix
         ./modules/core/sudo.nix
@@ -150,7 +150,7 @@ let
       modules = [
         ./modules/core/systemdboot.nix
         #./modules/core/systemstate.nix
-        ./vms/outatime/tempstateversion.nix
+        ./modules/core/oldsystemstate.nix
         ./modules/core/common.nix
         ./modules/core/enable-flakes.nix
         ./modules/core/sudo.nix
@@ -176,7 +176,7 @@ let
       modules = [
         ./modules/core/systemdboot.nix
         #./modules/core/systemstate.nix
-        ./vms/transmission/tempstateversion.nix        
+        ./modules/core/oldsystemstate.nix
         ./modules/core/common.nix
         ./modules/core/enable-flakes.nix
         ./modules/core/sudo.nix
@@ -203,7 +203,7 @@ let
       modules = [
         ./modules/core/systemdboot.nix
         #./modules/core/systemstate.nix
-        ./vms/forgejo/tempstateversion.nix
+        ./modules/core/oldsystemstate.nix
         ./modules/core/common.nix
         ./modules/core/enable-flakes.nix
         ./modules/core/sudo.nix
@@ -229,7 +229,7 @@ let
       modules = [
         ./modules/core/systemdboot.nix
         #./modules/core/systemstate.nix
-        ./vms/zabbix/tempstateversion.nix        
+        ./modules/core/oldsystemstate.nix
         ./modules/core/common.nix
         ./modules/core/enable-flakes.nix
         ./modules/core/sudo.nix
@@ -443,7 +443,7 @@ nixosConfigurations = {
         ./modules/core/sudo.nix
         ./modules/core/systemdboot.nix
         #./modules/core/systemstate.nix
-        ./hosts/marty/tempstateversion.nix
+        ./modules/core/oldsystemstate.nix
         ./modules/core/timezone.nix
         ./modules/core/unfree.nix
         ./modules/desktop/fonts.nix
@@ -483,7 +483,7 @@ nixosConfigurations = {
         ./modules/core/sudo.nix
         ./modules/core/systemdboot.nix
         #./modules/core/systemstate.nix
-        ./hosts/biff/tempstateversion.nix
+        ./modules/core/oldsystemstate.nix
         ./modules/core/timezone.nix
         ./modules/core/unfree.nix
         ./modules/desktop/fonts.nix
@@ -525,7 +525,7 @@ nixosConfigurations = {
         ./modules/core/sudo.nix
         ./modules/core/systemdboot.nix
         #./modules/core/systemstate.nix
-        ./hosts/werkplaats/tempstateversion.nix
+        ./modules/core/oldsystemstate.nix
         ./modules/core/timezone.nix
         ./modules/core/unfree.nix
         ./modules/desktop/fonts.nix
@@ -556,7 +556,7 @@ nixosConfigurations = {
       modules = [
         ./modules/core/systemdboot.nix
         #./modules/core/systemstate.nix
-        ./hosts/debbie/tempstateversion.nix
+        ./modules/core/oldsystemstate.nix
         ./modules/core/common.nix
         ./modules/core/enable-flakes.nix
         ./modules/core/timezone.nix
@@ -586,7 +586,7 @@ nixosConfigurations = {
         ./modules/core/binfmt.nix
         ./modules/core/systemdboot.nix
         #./modules/core/systemstate.nix
-        ./hosts/strickland/tempstateversion.nix
+        ./modules/core/oldsystemstate.nix
         ./modules/core/common.nix
         ./modules/core/enable-flakes.nix
         ./modules/core/sudo.nix
@@ -617,7 +617,7 @@ nixosConfigurations = {
       modules = [
         ./modules/core/systemdboot.nix
         #./modules/core/systemstate.nix
-        ./hosts/doc/tempstateversion.nix
+        ./modules/core/oldsystemstate.nix
         ./modules/core/common.nix
         ./modules/core/enable-flakes.nix
         ./modules/core/sudo.nix
