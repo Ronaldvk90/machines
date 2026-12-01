@@ -196,32 +196,6 @@ let
       ] ++ platformModules;
     };
 
-  # forgejo = { platformModules }:
-  #   nixpkgs.lib.nixosSystem {
-  #     system = "x86_64-linux";
-
-  #     modules = [
-  #       ./modules/core/systemdboot.nix
-  #       #./modules/core/systemstate.nix
-  #       ./modules/core/oldsystemstate.nix
-  #       ./modules/core/common.nix
-  #       ./modules/core/enable-flakes.nix
-  #       ./modules/core/sudo.nix
-  #       ./modules/core/timezone.nix
-  #       ./modules/core/unfree.nix
-  #       ./modules/services/forgejo.nix
-  #       ./modules/services/ssh.nix
-  #       ./modules/services/zsh.nix
-  #       ./modules/users/ronald.nix
-  #       ./vms/forgejo/agenix-deploy.nix
-  #       ./vms/forgejo/homemanager.nix
-  #       ./vms/forgejo/iscsi.nix
-  #       ./vms/forgejo/network.nix
-  #       home-manager.nixosModules.home-manager
-  #       agenix.nixosModules.default        
-  #     ] ++ platformModules;
-  #   };
-
   gitea = { platformModules }:
     nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
@@ -423,21 +397,6 @@ nixosConfigurations = {
         ./modules/core/incus.nix
       ];
     };
-
-    # forgejo-qemu = forgejo {
-    #   platformModules = [
-    #     ./modules/services/qemu-guest-agent.nix
-    #     ./vms/forgejo/disk.nix
-    #     disko.nixosModules.disko
-    #   ];
-    # };
-
-    # forgejo-incus = forgejo {
-    #   platformModules = [
-    #     ./modules/services/incus-agent.nix
-    #     ./modules/core/incus.nix
-    #   ];
-    # };
 
     gitea-qemu = gitea {
       platformModules = [
