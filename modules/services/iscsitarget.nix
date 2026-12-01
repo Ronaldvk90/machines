@@ -15,7 +15,7 @@
 
         {
           dev = "/dev/zvol/storage/gitea";
-          name = "gitea";
+          name = "gitea_files";
           plugin = "block";
           write_back = true;
         }
@@ -85,7 +85,7 @@
               luns = [
                 {
                   index = 0;
-                  storage_object = "/backstores/block/gitea";
+                  storage_object = "/backstores/block/gitea_files";
                 }
               ];
 
@@ -101,7 +101,7 @@
               node_acls = [
                 {
                   authentication = -1;
-                  node_wwn = "iqn.2026-11.lan.bttf:gitea";
+                  node_wwn = "iqn.2026-11.lan.bttf:giteafiles";
 
                   mapped_luns = [
                     {
