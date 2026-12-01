@@ -23,9 +23,9 @@
     wantedBy = [ "multi-user.target" ];
   };
 
-  # fileSystems."/storage/gitea" = {
-  #   device = "/dev/disk/by-uuid/58f51279-545a-4d17-8a3a-bdc5f267fe81";
-  #   fsType = "ext4";
-  #   options = [ "_netdev" "nofail" ];
-  # };
+  fileSystems."/storage/gitea" = {
+    device = "/dev/disk/by-uuid/051edc62-56e0-4126-afd2-8d5d52eaea0b";
+    fsType = "ext4";
+    options = [ "_netdev" "nofail" ];
+  };
 }
