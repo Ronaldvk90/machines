@@ -8,5 +8,5 @@
   };
 
   # Temporarily set false for creating a user!
-  services.gitea.settings.service.DISABLE_REGISTRATION = false;
+  services.gitea.settings.service.DISABLE_REGISTRATION = true;
 }
