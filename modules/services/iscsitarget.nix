@@ -15,7 +15,7 @@
 
         {
           dev = "/dev/zvol/storage/gitea";
-          name = "forgejo";
+          name = "gitea";
           plugin = "block";
           write_back = true;
         }
