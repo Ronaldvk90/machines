@@ -634,7 +634,7 @@ nixosConfigurations = {
         ./modules/users/debbie.nix
         ./hosts/doc/configuration.nix
         ./hosts/doc/disk.nix
-        ./host/doc/scrutiny.nix
+        ./hosts/doc/scrutiny.nix
         home-manager.nixosModules.home-manager
         disko.nixosModules.disko
         agenix.nixosModules.default
