@@ -51,7 +51,7 @@
               node_acls = [
                 {
                   authentication = -1;
-                  node_wwn = "iqn.2026-11.lan.bttf:jellyfindatabase";
+                  node_wwn = "iqn.2026-11.lan.bttf:jellyfin";
 
                   mapped_luns = [
                     {

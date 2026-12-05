@@ -5,7 +5,7 @@
    
    services.openiscsi = {
     enable = true;
-    name = "iqn.2026-11.lan.bttf:jellyfindatabase";
+    name = "iqn.2026-11.lan.bttf:jellyfin";
     discoverPortal = "10.10.10.3";
   };
  
