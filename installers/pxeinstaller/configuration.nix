@@ -1,6 +1,9 @@
 { pkgs, ... }:
 
 {
+  boot.zfs.forceImportRoot = false;
+  boot.supportedFilesystems = [ "zfs" ];
+
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
@@ -19,6 +22,7 @@
     disko
     cifs-utils
     nfs-utils
+    zfs
   ];
 
   system.stateVersion = "26.05";
