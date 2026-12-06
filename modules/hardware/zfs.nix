@@ -1,6 +1,7 @@
 { config, pkgs, lib, ... }:
 
 {
+  boot.zfs.devNodes = "/dev/disk/by-path";
   boot.zfs.forceImportRoot = false;
   boot.supportedFilesystems = [ "zfs" ];
   #boot.zfs.extraPools = [ "storage" ];
