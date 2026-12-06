@@ -23,9 +23,9 @@
     wantedBy = [ "multi-user.target" ];
   };
 
-  fileSystems."/mnt/jellyfin" = {
-    device = "/dev/disk/by-uuid/2ba9661a-2576-4c96-aaab-569471e66135";
-    fsType = "ext4";
-    options = [ "_netdev" "nofail" ];
-  };
+  # fileSystems."/mnt/jellyfin" = {
+  #   device = "/dev/disk/by-uuid/2ba9661a-2576-4c96-aaab-569471e66135";
+  #   fsType = "ext4";
+  #   options = [ "_netdev" "nofail" ];
+  # };
 }
