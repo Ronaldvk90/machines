@@ -14,7 +14,7 @@
         }
 
         {
-          dev = "/dev/zvol/storage/gitea";
+          dev = "/dev/zvol/storage/forgejo";
           name = "gitea_files";
           plugin = "block";
           write_back = true;
@@ -74,7 +74,7 @@
 
         {
           fabric = "iscsi";
-          wwn = "iqn.2026-11.lan.bttf:gitea";
+          wwn = "iqn.2026-11.lan.bttf:forgejo";
 
           tpgs = [
             {
@@ -85,7 +85,7 @@
               luns = [
                 {
                   index = 0;
-                  storage_object = "/backstores/block/gitea_files";
+                  storage_object = "/backstores/block/forgejo_files";
                 }
               ];
 

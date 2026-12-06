@@ -6,13 +6,13 @@
   ];
 
   fileSystems."/mnt/ronald" = {
-    device = "10.10.10.3:/ronald";
+    device = "10.10.10.3:/home/ronald";
     fsType = "nfs4";
     options = [ "x-systemd.automount" ];
   };
 
   fileSystems."/mnt/debbie" = {
-    device = "10.10.10.3:/debbie";
+    device = "10.10.10.3:/home/debbie";
     fsType = "nfs4";
     options = [ "x-systemd.automount" ];
   };
