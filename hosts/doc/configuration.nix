@@ -64,10 +64,10 @@
 ##################################################
 
 ############# mount the right home dir ###########
-  fileSystems."/home" = {
-    device = "storage/home";
-    fsType = "zfs";
-  };
+  # fileSystems."/home" = {
+  #   device = "storage/home";
+  #   fsType = "zfs";
+  # };
 ##################################################
 
 ############# Spindown disks afer 15 min #########
