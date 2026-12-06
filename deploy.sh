@@ -28,4 +28,4 @@ ssh -t root@"$HOST" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null 
 fi
 
 # Reboot the freshly installed host.
-#ssh -t root@"$HOST" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -q "reboot"
+ssh -t root@"$HOST" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -q "reboot"
