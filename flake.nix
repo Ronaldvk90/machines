@@ -531,7 +531,8 @@ nixosConfigurations = {
         ./modules/desktop/fonts.nix
         ./modules/desktop/gnome-keyring.nix
         ./modules/desktop/sway.nix
-        ./modules/display-manager/greetd.nix        
+        ./modules/display-manager/greetd.nix
+        ./modules/sevices/agent-dvr.nix        
         ./modules/services/1password.nix 
         ./modules/services/docker.nix
         ./modules/services/libvirt.nix
