@@ -74,7 +74,7 @@
 
         {
           fabric = "iscsi";
-          wwn = "iqn.2026-11.lan.bttf:doc";
+          wwn = "iqn.2026-11.lan.bttf:forgejofiles";
 
           tpgs = [
             {
@@ -84,7 +84,7 @@
 
               luns = [
                 {
-                  index = 1;
+                  index = 0;
                   storage_object = "/backstores/block/forgejo_files";
                 }
               ];
@@ -105,7 +105,7 @@
 
                   mapped_luns = [
                     {
-                      index = 1;
+                      index = 0;
                       tpg_lun = 0;
                       write_protect = false;
                     }
