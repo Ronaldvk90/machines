@@ -196,7 +196,7 @@ let
       ] ++ platformModules;
     };
 
-  gitea = { platformModules }:
+  forgejo = { platformModules }:
     nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 
@@ -209,14 +209,13 @@ let
         ./modules/core/sudo.nix
         ./modules/core/timezone.nix
         ./modules/core/unfree.nix
-        ./modules/services/gitea.nix
         ./modules/services/ssh.nix
         ./modules/services/zsh.nix
         ./modules/users/ronald.nix
-        ./vms/gitea/agenix-deploy.nix
-        ./vms/gitea/homemanager.nix
-        ./vms/gitea/iscsi.nix
-        ./vms/gitea/network.nix
+        ./vms/forgejo/agenix-deploy.nix
+        ./vms/forgejo/homemanager.nix
+        ./vms/forgejo/iscsi.nix
+        ./vms/forgejo/network.nix
         home-manager.nixosModules.home-manager
         agenix.nixosModules.default        
       ] ++ platformModules;

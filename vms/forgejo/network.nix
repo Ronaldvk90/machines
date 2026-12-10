@@ -3,7 +3,7 @@
 {
   networking = {
     usePredictableInterfaceNames = false;
-    hostName = "gitea";
+    hostName = "forgejo";
     enableIPv6 = true;
     firewall.enable = false;
     dhcpcd.enable = false;

@@ -14,8 +14,8 @@
         }
 
         {
-          dev = "/dev/zvol/storage/forgejo";
-          name = "gitea_files";
+          dev = "/dev/zvol/storage/forgejo_files";
+          name = "forgejo_files";
           plugin = "block";
           write_back = true;
         }
@@ -74,7 +74,7 @@
 
         {
           fabric = "iscsi";
-          wwn = "iqn.2026-11.lan.bttf:forgejo";
+          wwn = "iqn.2026-11.lan.bttf:doc";
 
           tpgs = [
             {
@@ -101,7 +101,7 @@
               node_acls = [
                 {
                   authentication = -1;
-                  node_wwn = "iqn.2026-11.lan.bttf:giteafiles";
+                  node_wwn = "iqn.2026-11.lan.bttf:forgejo";
 
                   mapped_luns = [
                     {
