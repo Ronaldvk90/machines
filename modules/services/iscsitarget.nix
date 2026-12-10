@@ -74,7 +74,7 @@
 
         {
           fabric = "iscsi";
-          wwn = "iqn.2026-11.lan.bttf:doc";
+          wwn = "iqn.2026-11.lan.bttf:forgejo_files";
 
           tpgs = [
             {
