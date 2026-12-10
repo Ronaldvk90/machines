@@ -15,17 +15,17 @@
     wants = [ "iscsid.service" ];
     serviceConfig = {
       ExecStartPre = "${pkgs.openiscsi}/bin/iscsiadm -m discovery -t sendtargets -p 10.10.10.3";
-      ExecStart = "${pkgs.openiscsi}/bin/iscsiadm -m node -T iqn.2026-11.lan.bttf:doc  -p 10.10.10.3 --login";
-      ExecStop = "${pkgs.openiscsi}/bin/iscsiadm -m node -T iqn.2026-11.lan.bttf:doc  -p 10.10.10.3 --logout";
+      ExecStart = "${pkgs.openiscsi}/bin/iscsiadm -m node -T iqn.2026-11.lan.bttf:forgejofiles  -p 10.10.10.3 --login";
+      ExecStop = "${pkgs.openiscsi}/bin/iscsiadm -m node -T iqn.2026-11.lan.bttf:forgejofiles  -p 10.10.10.3 --logout";
       Restart = "on-failure";
       RemainAfterExit = true;
     };
     wantedBy = [ "multi-user.target" ];
   };
 
-  # fileSystems."/forgejo" = {
-  #   device = "/dev/disk/by-uuid/58f51279-545a-4d17-8a3a-bdc5f267fe81";
-  #   fsType = "ext4";
-  #   options = [ "_netdev" "nofail" ];
-  # };
+  fileSystems."/forgejo" = {
+    device = "/dev/disk/by-uuid/06e750c5-a811-4cdd-8e0a-5d14e5fa5e80";
+    fsType = "ext4";
+    options = [ "_netdev" "nofail" ];
+  };
 }
