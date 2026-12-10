@@ -397,7 +397,7 @@ nixosConfigurations = {
       ];
     };
 
-    forgerjo-qemu = forgejo {
+    forgejo-qemu = forgejo {
       platformModules = [
         ./modules/services/qemu-guest-agent.nix
         ./vms/forgejo/disk.nix
