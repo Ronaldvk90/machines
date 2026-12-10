@@ -397,15 +397,15 @@ nixosConfigurations = {
       ];
     };
 
-    gitea-qemu = gitea {
+    forgerjo-qemu = forgejo {
       platformModules = [
         ./modules/services/qemu-guest-agent.nix
-        ./vms/gitea/disk.nix
+        ./vms/forgejo/disk.nix
         disko.nixosModules.disko
       ];
     };
 
-    gitea-incus = gitea {
+    forgejo-incus = forgejo {
       platformModules = [
         ./modules/services/incus-agent.nix
         ./modules/core/incus.nix
