@@ -4,6 +4,9 @@
   containers.outatimetest = {
     autoStart = true;
     enableTun = true;
+    additionalCapabilities = [
+      "CAP_SYS_ADMIN"
+    ];
     privateNetwork = true;
     hostBridge = "br0"; # Specify the bridge name
     localAddress = "10.10.10.121/24";
