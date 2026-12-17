@@ -2,7 +2,6 @@
 
 {
   containers.outatimetest = {
-    path = "/mnt/containers/outatimetest";
     autoStart = true;
     privateNetwork = true;
     hostBridge = "br0"; # Specify the bridge name
