@@ -3,6 +3,7 @@
 {
   containers.outatimetest = {
     autoStart = true;
+    enableTun = true;
     privateNetwork = true;
     hostBridge = "br0"; # Specify the bridge name
     localAddress = "10.10.10.121/24";
