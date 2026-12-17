@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, home-manager, ... }:
 
 {
   containers.outatimetest = {
@@ -8,9 +8,9 @@
     localAddress = "10.10.10.121/24";
     localAddress6 = "fd42:4242:4242:1::121/64";
 
-    config = { config, pkgs, lib, inputs, ... }: {
+    config = { config, pkgs, lib, ... }: {
       imports = [
-        inputs.home-manager.nixosModules.home-manager
+        home-manager.nixosModules.home-manager
       ];
       
       home-manager.users.ronald = import ../home/ronald/server.nix;
