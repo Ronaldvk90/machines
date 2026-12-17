@@ -22,18 +22,18 @@
       services.resolved.enable = true;
 
       modules = [
-        ./modules/core/systemstate.nix
-        #./modules/core/oldsystemstate.nix
-        ./modules/core/common.nix
-        ./modules/core/enable-flakes.nix
-        ./modules/core/sudo.nix
-        ./modules/core/timezone.nix
-        ./modules/core/unfree.nix
-        ./modules/services/podman.nix
-        ./modules/services/ssh.nix
-        ./modules/services/zsh.nix
-        ./modules/users/ronald.nix
-        #./vms/outatime/agenix-deploy.nix
+        ../modules/core/systemstate.nix
+        #../modules/core/oldsystemstate.nix
+        ../modules/core/common.nix
+        ../modules/core/enable-flakes.nix
+        ../modules/core/sudo.nix
+        ../modules/core/timezone.nix
+        ../modules/core/unfree.nix
+        ../modules/services/podman.nix
+        ../modules/services/ssh.nix
+        ../modules/services/zsh.nix
+        ../modules/users/ronald.nix
+        #../vms/outatime/agenix-deploy.nix
       ];
     };
   };
