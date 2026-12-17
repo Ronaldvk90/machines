@@ -11,6 +11,7 @@
     config = { config, pkgs, lib, ... }: {
       imports = [
         home-manager.nixosModules.home-manager
+        agenix.nixosModules.default
         ../../modules/core/systemstate.nix
         #../../modules/core/oldsystemstate.nix
         ../../modules/core/common.nix
