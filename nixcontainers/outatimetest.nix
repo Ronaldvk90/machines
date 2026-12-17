@@ -11,17 +11,6 @@
     config = { config, pkgs, lib, ... }: {
       imports = [
         home-manager.nixosModules.home-manager
-      ];
-      
-      home-manager.users.ronald = import ../home/ronald/server.nix;
-
-      networking = {
-        firewall.allowedTCPPorts = [ 22 ];
-        useHostResolvConf = lib.mkForce false;
-      };
-      services.resolved.enable = true;
-
-      modules = [
         ../modules/core/systemstate.nix
         #../modules/core/oldsystemstate.nix
         ../modules/core/common.nix
@@ -35,6 +24,14 @@
         ../modules/users/ronald.nix
         #../vms/outatime/agenix-deploy.nix
       ];
+      
+      home-manager.users.ronald = import ../home/ronald/server.nix;
+
+      networking = {
+        firewall.allowedTCPPorts = [ 22 ];
+        useHostResolvConf = lib.mkForce false;
+      };
+      services.resolved.enable = true;
     };
   };
 }
