@@ -1,12 +1,6 @@
 { config, pkgs, ... }:
 
 {
-  specialArgs = {
-    inherit home-manager;
-    inherit disko;
-    inherit agenix;
-  };
-
   networking = {
     hostName = "stricklandtest";
     hostId = "e46ea565";

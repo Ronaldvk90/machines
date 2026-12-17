@@ -604,6 +604,12 @@ nixosConfigurations = {
     nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 
+      specialArgs = {
+        inherit home-manager;
+        inherit disko;
+        inherit agenix;
+      };
+
       modules = [
         ./modules/core/binfmt.nix
         ./modules/core/systemdboot.nix
