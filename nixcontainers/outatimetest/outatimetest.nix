@@ -12,6 +12,7 @@
       networking = {
         defaultGateway = {
           address = "10.10.10.1";
+        nameservers = [ "10.10.10.1" ];
       };
       
       };
