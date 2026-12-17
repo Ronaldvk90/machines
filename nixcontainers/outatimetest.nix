@@ -8,7 +8,7 @@
     localAddress = "10.10.10.121/24";
     localAddress6 = "fd42:4242:4242:1::121/64";
 
-    config = { config, pkgs, lib, ... }: {
+    config = { config, pkgs, lib, inputs, ... }: {
       imports = [
         inputs.home-manager.nixosModules.home-manager
       ];
