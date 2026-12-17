@@ -619,6 +619,7 @@ nixosConfigurations = {
         ./modules/users/ronald.nix
         ./hosts/stricklandtest/configuration.nix
         ./hosts/stricklandtest/disk.nix
+        ./nixcontainers/outatimetest.nix
         home-manager.nixosModules.home-manager
         disko.nixosModules.disko
         agenix.nixosModules.default
