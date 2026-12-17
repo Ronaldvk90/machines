@@ -615,6 +615,7 @@ nixosConfigurations = {
         ./modules/core/unfree.nix
         ./modules/services/ssh.nix
         ./modules/services/zsh.nix
+        ./modules/services/qemu-guest-agent.nix
         ./modules/users/ronald.nix
         ./hosts/stricklandtest/configuration.nix
         ./hosts/stricklandtest/disk.nix
