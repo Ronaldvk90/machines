@@ -11,18 +11,18 @@
     config = { config, pkgs, lib, ... }: {
       imports = [
         home-manager.nixosModules.home-manager
-        ../modules/core/systemstate.nix
-        #../modules/core/oldsystemstate.nix
-        ../modules/core/common.nix
-        ../modules/core/enable-flakes.nix
-        ../modules/core/sudo.nix
-        ../modules/core/timezone.nix
-        ../modules/core/unfree.nix
-        ../modules/services/podman.nix
-        ../modules/services/ssh.nix
-        ../modules/services/zsh.nix
-        ../modules/users/ronald.nix
-        #../vms/outatime/agenix-deploy.nix
+        ./modules/core/systemstate.nix
+        #./modules/core/oldsystemstate.nix
+        ./modules/core/common.nix
+        ./modules/core/enable-flakes.nix
+        ./modules/core/sudo.nix
+        ./modules/core/timezone.nix
+        ./modules/core/unfree.nix
+        ./modules/services/podman.nix
+        .modules/services/ssh.nix
+        ./modules/services/zsh.nix
+        ./modules/users/ronald.nix
+        #./vms/outatime/agenix-deploy.nix
       ];
       
       home-manager.users.ronald = import ../home/ronald/server.nix;
