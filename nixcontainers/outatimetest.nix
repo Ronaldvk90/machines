@@ -22,7 +22,7 @@
         .modules/services/ssh.nix
         ./modules/services/zsh.nix
         ./modules/users/ronald.nix
-        #./vms/outatime/agenix-deploy.nix
+        ./vms/outatime/agenix-deploy.nix
       ];
       
       home-manager.users.ronald = import ../home/ronald/server.nix;
