@@ -16,7 +16,7 @@
     useDHCP = false;
     bridges = {
       "br0" = {
-        interfaces = [ "eno1" ];
+        interfaces = [ "ens18" ];
       };
     };
   
