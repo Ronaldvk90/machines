@@ -55,7 +55,6 @@ let
         ./modules/services/ssh.nix
         ./modules/services/xrdp.nix
         ./modules/services/zsh.nix
-        ./modules/services/zabbixclient.nix
         ./modules/users/ronald.nix
         ./vms/flserver/agenix-deploy.nix
         ./vms/flserver/homemanager.nix
@@ -106,7 +105,6 @@ let
         ./modules/services/sambaclient.nix
         ./modules/services/ssh.nix
         ./modules/services/zsh.nix
-        ./modules/services/zabbixclient.nix
         ./modules/users/ronald.nix
         ./vms/jellyfin/agenix-deploy.nix
         ./vms/jellyfin/homemanager.nix
@@ -133,7 +131,6 @@ let
         ./modules/services/nextcloud.nix
         ./modules/services/ssh.nix
         ./modules/services/zsh.nix
-        ./modules/services/zabbixclient.nix
         ./modules/users/ronald.nix
         ./vms/nextcloud/agenix-deploy.nix
         ./vms/nectcloud/homemanager.nix
@@ -159,7 +156,6 @@ let
         ./modules/services/podman.nix
         ./modules/services/ssh.nix
         ./modules/services/zsh.nix
-        ./modules/services/zabbixclient.nix
         ./modules/users/ronald.nix
         ./vms/outatime/agenix-deploy.nix
         ./vms/outatime/homemanager.nix
@@ -185,7 +181,6 @@ let
         ./modules/services/ssh.nix
         ./modules/services/transmission.nix
         ./modules/services/zsh.nix
-        ./modules/services/zabbixclient.nix
         ./modules/services/sambaclient.nix
         ./modules/users/ronald.nix
         ./vms/transmission/agenix-deploy.nix
@@ -222,30 +217,30 @@ let
       ] ++ platformModules;
     };
 
-  zabbix = { platformModules }:
-    nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
+  # zabbix = { platformModules }:
+  #   nixpkgs.lib.nixosSystem {
+  #     system = "x86_64-linux";
 
-      modules = [
-        ./modules/core/systemdboot.nix
-        #./modules/core/systemstate.nix
-        ./modules/core/oldsystemstate.nix
-        ./modules/core/common.nix
-        ./modules/core/enable-flakes.nix
-        ./modules/core/sudo.nix
-        ./modules/core/timezone.nix
-        ./modules/core/unfree.nix
-        ./modules/services/ssh.nix
-        ./modules/services/zabbixserver.nix
-        ./modules/services/zsh.nix
-        ./modules/users/ronald.nix
-        ./vms/zabbix/agenix-deploy.nix
-        ./vms/zabbix/homemanager.nix
-        ./vms/zabbix/network.nix
-        home-manager.nixosModules.home-manager
-        agenix.nixosModules.default        
-        ] ++ platformModules;
-    };
+  #     modules = [
+  #       ./modules/core/systemdboot.nix
+  #       #./modules/core/systemstate.nix
+  #       ./modules/core/oldsystemstate.nix
+  #       ./modules/core/common.nix
+  #       ./modules/core/enable-flakes.nix
+  #       ./modules/core/sudo.nix
+  #       ./modules/core/timezone.nix
+  #       ./modules/core/unfree.nix
+  #       ./modules/services/ssh.nix
+  #       ./modules/services/zabbixserver.nix
+  #       ./modules/services/zsh.nix
+  #       ./modules/users/ronald.nix
+  #       ./vms/zabbix/agenix-deploy.nix
+  #       ./vms/zabbix/homemanager.nix
+  #       ./vms/zabbix/network.nix
+  #       home-manager.nixosModules.home-manager
+  #       agenix.nixosModules.default        
+  #       ] ++ platformModules;
+  #   };
 in
 {
 #################################################################################
@@ -413,20 +408,20 @@ nixosConfigurations = {
       ];
     };
 
-    zabbix-qemu = zabbix {
-      platformModules = [
-        ./modules/services/qemu-guest-agent.nix
-        ./vms/zabbix/disk.nix
-        disko.nixosModules.disko
-      ];
-    };
+    # zabbix-qemu = zabbix {
+    #   platformModules = [
+    #     ./modules/services/qemu-guest-agent.nix
+    #     ./vms/zabbix/disk.nix
+    #     disko.nixosModules.disko
+    #   ];
+    # };
 
-    zabbix-incus = zabbix {
-      platformModules = [
-        ./modules/services/incus-agent.nix
-        ./modules/core/incus.nix
-      ];
-    };
+    # zabbix-incus = zabbix {
+    #   platformModules = [
+    #     ./modules/services/incus-agent.nix
+    #     ./modules/core/incus.nix
+    #   ];
+    # };
 #################################################################################
 
 ############### Bare metal machines #############################################
@@ -531,8 +526,7 @@ nixosConfigurations = {
         ./modules/desktop/fonts.nix
         ./modules/desktop/gnome-keyring.nix
         ./modules/desktop/sway.nix
-        ./modules/display-manager/greetd.nix
-        #./modules/services/agent-dvr.nix        
+        ./modules/display-manager/greetd.nix  
         ./modules/services/1password.nix 
         ./modules/services/docker.nix
         ./modules/services/libvirt.nix
@@ -586,8 +580,8 @@ nixosConfigurations = {
       modules = [
         ./modules/core/binfmt.nix
         ./modules/core/systemdboot.nix
-        #./modules/core/systemstate.nix
-        ./modules/core/oldsystemstate.nix
+        ./modules/core/systemstate.nix
+        #./modules/core/oldsystemstate.nix
         ./modules/core/common.nix
         ./modules/core/enable-flakes.nix
         ./modules/core/sudo.nix
@@ -597,10 +591,33 @@ nixosConfigurations = {
         ./modules/services/incus.nix
         ./modules/services/ssh.nix
         ./modules/services/zsh.nix
-        ./modules/services/zabbixclient.nix
         ./modules/users/ronald.nix
         ./hosts/strickland/configuration.nix
         ./hosts/strickland/disk.nix
+        home-manager.nixosModules.home-manager
+        disko.nixosModules.disko
+        agenix.nixosModules.default
+        ];
+      };
+
+  stricklandtest =
+    nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+
+      modules = [
+        ./modules/core/binfmt.nix
+        ./modules/core/systemdboot.nix
+        ./modules/core/systemstate.nix
+        ./modules/core/common.nix
+        ./modules/core/enable-flakes.nix
+        ./modules/core/sudo.nix
+        ./modules/core/timezone.nix
+        ./modules/core/unfree.nix
+        ./modules/services/ssh.nix
+        ./modules/services/zsh.nix
+        ./modules/users/ronald.nix
+        ./hosts/stricklandtest/configuration.nix
+        ./hosts/stricklandtest/disk.nix
         home-manager.nixosModules.home-manager
         disko.nixosModules.disko
         agenix.nixosModules.default
@@ -630,7 +647,6 @@ nixosConfigurations = {
         ./modules/services/sambaserver.nix
         ./modules/services/ssh.nix
         ./modules/services/zsh.nix
-        ./modules/services/zabbixclient.nix
         ./modules/users/ronald.nix
         ./modules/users/debbie.nix
         ./hosts/doc/configuration.nix
