@@ -9,6 +9,10 @@
     localAddress6 = "fd42:4242:4242:1::121/64";
 
     config = { config, pkgs, lib, ... }: {
+      imports = [
+        inputs.home-manager.nixosModules.home-manager
+      ];
+      
       home-manager.users.ronald = import ../home/ronald/server.nix;
 
       networking = {
