@@ -37,7 +37,6 @@
       networking = {
         firewall.allowedTCPPorts = [ 22 ];
         useHostResolvConf = lib.mkForce false;
-        nameservers = [ "10.10.10.1" ];
       };
       services.resolved.enable = true;
     };
