@@ -9,7 +9,7 @@
     localAddress6 = "fd42:4242:4242:1::121/64";
 
     config = { config, pkgs, lib, ... }: {
-      home-manager.users.ronald = import ../../home/ronald/server.nix;
+      home-manager.users.ronald = import ../home/ronald/server.nix;
 
       networking = {
         firewall.allowedTCPPorts = [ 22 ];
